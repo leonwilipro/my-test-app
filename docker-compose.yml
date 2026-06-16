@@ -1,0 +1,39 @@
+services:
+  web:
+    image: oven/bun:latest
+    working_dir: /app
+    container_name: bun-next-test
+
+    ports:
+      - "3001:3000"
+    
+    volumes:
+      - ./app:/app
+
+    stdin_open: true
+    tty: true
+    command: sh -c "bun install && bunx drizzle-kit push && (bun run seed || true) && bun run dev"
+    env_file:
+      - ./app/.env
+   
+  postgres:
+    image: postgres:17
+    container_name: postgres-db
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: appdb
+    
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:
+
+
+
