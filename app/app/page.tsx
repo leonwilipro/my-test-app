@@ -1,9 +1,12 @@
-import Image from "next/image";
+import Controls from "./Controls";
 
-export default function Home() {
-  return (
-    <div className="">
-     
-    </div>
-  );
+export default function Dash(){
+    return(
+        <section>
+            {/* header with nav and sign in and out*/}
+            {/* canvas section */}
+            {/* controls */}
+            <Controls/>
+        </section>
+    )
 }
